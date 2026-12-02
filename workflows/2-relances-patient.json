@@ -1,0 +1,541 @@
+{
+  "name": "Relances - Le patient ne répond pas",
+  "nodes": [
+    {
+      "id": "1b2d88a0-1d22-4ba0-87e5-c4a684bcdb10",
+      "name": "Specs - Relances",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -900
+      ],
+      "parameters": {
+        "content": "## Relances - Le patient ne répond pas\n**Rôle** : relancer les patients qui n'ont pas répondu, fermer les demandes abandonnées.\n\n**Déclencheur** : chaque matin à 8 h (heure de Paris).\n\n**Livrable** : à 3 jours, un brouillon de relance ; à 7 jours, la demande est fermée. Rien n'est envoyé automatiquement.\n\n**Responsables** : métier = la secrétaire ; technique = Newgate AI.\n\n**Mise en service** : passer env de « dev » à « production » dans CONFIGURATION.",
+        "height": 500,
+        "width": 1000,
+        "color": 5
+      }
+    },
+    {
+      "id": "d0001d82-565d-4cc7-a168-849a0bee510a",
+      "name": "Bloc - 1. Chercher",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -160
+      ],
+      "parameters": {
+        "content": "## 1. Chercher les demandes en attente\nEn dev : 3 conversations max (CONFIGURATION).",
+        "height": 340,
+        "width": 1300,
+        "color": 7
+      }
+    },
+    {
+      "id": "db20f043-ed2f-4a96-b905-b6f54a34720f",
+      "name": "Bloc - 2. A repondu",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1280,
+        -440
+      ],
+      "parameters": {
+        "content": "## 2. Le patient a répondu ?\nOui → on retire « En attente ».",
+        "height": 620,
+        "width": 260,
+        "color": 7
+      }
+    },
+    {
+      "id": "dfe71df6-a099-491a-ab5b-b5ce76a58a9f",
+      "name": "Bloc - 3. Fermeture",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1600,
+        -440
+      ],
+      "parameters": {
+        "content": "## 3. 7 jours sans réponse\nOn ferme la demande.",
+        "height": 620,
+        "width": 520,
+        "color": 7
+      }
+    },
+    {
+      "id": "581eb5c4-5c9c-4e7b-ac59-b6eab8fbdadc",
+      "name": "Bloc - 4. Relance",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2180,
+        -160
+      ],
+      "parameters": {
+        "content": "## 4. 3 jours sans réponse\nBrouillon de relance pour la secrétaire.",
+        "height": 340,
+        "width": 780,
+        "color": 7
+      }
+    },
+    {
+      "id": "4f859e2b-307a-4e9c-8c89-c7302cc14fa3",
+      "name": "Planning - Chaque matin à 8 h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "82e4e00a-2b1d-4b80-8e8c-1e7fd5513ec4",
+      "name": "Gmail - Chercher les demandes en attente",
+      "webhookId": "a9f63ea2-5071-4ed1-92ca-e7e581165d71",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "resource": "thread",
+        "returnAll": true,
+        "filters": {
+          "labelIds": [
+            "Label_458379484353772008"
+          ]
+        }
+      }
+    },
+    {
+      "id": "f81e6805-86c9-4cc2-861e-7bdca09b97bf",
+      "name": "Gmail - Lire toute la conversation",
+      "webhookId": "57000836-835f-4a69-8a86-824a33f0ff79",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "resource": "thread",
+        "operation": "get",
+        "threadId": "={{ $json.id }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "f89f63e6-331a-4bd0-8b2c-3d135bc246fa",
+      "name": "Si - Le patient a répondu ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1360,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "32f3b5c4-5137-44e6-99ea-f177ddff8ebe",
+              "leftValue": "={{ $json.messages.filter(x => x.labels?.some(l => l.id === 'SENT')).length >= 2 && !$json.messages.filter(x => !x.labels?.some(l => l.id === 'DRAFT')).at(-1).labels?.some(l => l.id === 'SENT') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "1417462b-30b7-47f9-8e4d-b09bbbffa6ac",
+      "name": "Gmail - Retirer En attente (le patient a répondu)",
+      "webhookId": "092edbbd-be01-4f42-a766-0adb14543f9f",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "position": [
+        1360,
+        -280
+      ],
+      "parameters": {
+        "resource": "thread",
+        "operation": "removeLabels",
+        "threadId": "={{ $('Gmail - Lire toute la conversation').item.json.id }}",
+        "labelIds": [
+          "Label_458379484353772008"
+        ]
+      }
+    },
+    {
+      "id": "856d339a-984f-453a-a0d3-8cfb848ba20e",
+      "name": "Si - Sans réponse depuis 7 jours ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1680,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "ada3a327-ca51-4bb3-bacf-9bd5283978c0",
+              "leftValue": "={{ $json.messages.filter(x => x.labels?.some(l => l.id === 'SENT')).length >= 2 ? ($now.toMillis() - Number($json.messages.filter(x => x.labels?.some(l => l.id === 'SENT'))[1].internalDate)) / 86400000 : 0 }}",
+              "rightValue": 7,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b9e6b1ea-43e1-4b1c-918f-607f997b218c",
+      "name": "Gmail - Ajouter étiquette Demande fermée",
+      "webhookId": "48c9f9dd-52e1-4517-bfc3-e567b77cd32f",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "position": [
+        1680,
+        -280
+      ],
+      "parameters": {
+        "resource": "thread",
+        "operation": "addLabels",
+        "threadId": "={{ $('Gmail - Lire toute la conversation').item.json.id }}",
+        "labelIds": [
+          "Label_7601919245386016492"
+        ]
+      }
+    },
+    {
+      "id": "186059f1-d6ec-4076-9408-d31fb21cf0c9",
+      "name": "Gmail - Retirer En attente (demande fermée)",
+      "webhookId": "51e86ccf-6c7c-40ac-834c-a7ea1a914f50",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "position": [
+        1940,
+        -280
+      ],
+      "parameters": {
+        "resource": "thread",
+        "operation": "removeLabels",
+        "threadId": "={{ $('Gmail - Lire toute la conversation').item.json.id }}",
+        "labelIds": [
+          "Label_458379484353772008"
+        ]
+      }
+    },
+    {
+      "id": "68864d35-8340-4fe0-91bc-9ab2204c9921",
+      "name": "Si - Pas encore relancé ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2260,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "08258e52-08b5-4283-a126-c7415acdece4",
+              "leftValue": "={{ !$json.messages.some(x => x.labels?.some(l => l.name === 'Relancé')) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "f24056bd-4c1e-4029-9988-19735f94b668",
+              "leftValue": "={{ $json.messages.filter(x => x.labels?.some(l => l.id === 'SENT')).length >= 2 ? ($now.toMillis() - Number($json.messages.filter(x => x.labels?.some(l => l.id === 'SENT'))[1].internalDate)) / 86400000 : 0 }}",
+              "rightValue": 3,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b063525c-1e9b-4c2f-af78-f53939604fe1",
+      "name": "Gmail - Créer brouillon de relance pour la secrétaire",
+      "webhookId": "cae03e0c-ef32-4fd4-bf42-f2ad31c12d1c",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "position": [
+        2520,
+        0
+      ],
+      "parameters": {
+        "resource": "draft",
+        "subject": "=Re: {{ $('Gmail - Lire toute la conversation').item.json.messages[0].Subject }}",
+        "message": "Bonjour,\n\nNous revenons vers vous au sujet de votre demande. Pour pouvoir la traiter, il nous manque encore les informations demandées dans notre précédent message.\n\nPouvez-vous nous les envoyer en répondant simplement à ce mail ?\n\nEn cas d'urgence, appelez le 15.\n\nLe secrétariat du cabinet de radiologie",
+        "options": {
+          "threadId": "={{ $('Gmail - Lire toute la conversation').item.json.id }}",
+          "sendTo": "={{ $('Gmail - Lire toute la conversation').item.json.messages[0].From }}"
+        }
+      }
+    },
+    {
+      "id": "00937966-1995-4269-abd1-5202390f05c5",
+      "name": "Gmail - Ajouter étiquette Relancé",
+      "webhookId": "f0d6f0e9-7664-4e72-9d74-598c6a554ed9",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "position": [
+        2780,
+        0
+      ],
+      "parameters": {
+        "resource": "thread",
+        "operation": "addLabels",
+        "threadId": "={{ $('Gmail - Lire toute la conversation').item.json.id }}",
+        "labelIds": [
+          "Label_915949564584945749"
+        ]
+      }
+    },
+    {
+      "id": "14af5bd1-3835-4af8-8ac4-663ce607ed99",
+      "name": "CONFIGURATION",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d6738f6a-5e83-4d9c-9ac8-2f7696faccb2",
+              "name": "env",
+              "value": "dev",
+              "type": "string"
+            },
+            {
+              "id": "3a5d96aa-1979-4ec6-80af-f2f15071758c",
+              "name": "limit_items",
+              "value": 3,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a2b36465-f4b5-44c2-a7d2-0d23a33170eb",
+      "name": "Limite - Peu de conversations en test",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "maxItems": "={{ $('CONFIGURATION').last().json.env === 'production' ? 999999 : $('CONFIGURATION').last().json.limit_items }}"
+      }
+    }
+  ],
+  "connections": {
+    "Planning - Chaque matin à 8 h": {
+      "main": [
+        [
+          {
+            "node": "CONFIGURATION",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail - Chercher les demandes en attente": {
+      "main": [
+        [
+          {
+            "node": "Limite - Peu de conversations en test",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail - Lire toute la conversation": {
+      "main": [
+        [
+          {
+            "node": "Si - Le patient a répondu ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Si - Le patient a répondu ?": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Retirer En attente (le patient a répondu)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Si - Sans réponse depuis 7 jours ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Si - Sans réponse depuis 7 jours ?": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Ajouter étiquette Demande fermée",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Si - Pas encore relancé ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail - Ajouter étiquette Demande fermée": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Retirer En attente (demande fermée)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Si - Pas encore relancé ?": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Créer brouillon de relance pour la secrétaire",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail - Créer brouillon de relance pour la secrétaire": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Ajouter étiquette Relancé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CONFIGURATION": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Chercher les demandes en attente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limite - Peu de conversations en test": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Lire toute la conversation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,73 @@
+{
+  "name": "[TEST] Alerte erreurs",
+  "nodes": [
+    {
+      "id": "d6b3df15-1c44-4711-a01c-87539ed48972",
+      "name": "Specs - Alerte erreurs",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -460
+      ],
+      "parameters": {
+        "content": "## Alerte erreurs\n**Rôle** : prévenir par mail quand un workflow plante en production.\n\n**Contenu** : nom du workflow, nœud en panne, lien vers l'exécution. Aucune donnée patient.\n\n**À faire** : mettre ta vraie adresse, puis publier.",
+        "height": 400,
+        "width": 620,
+        "color": 5
+      }
+    },
+    {
+      "id": "4e4765da-0d63-4faa-b04a-66bba1de7047",
+      "name": "Erreur - Un workflow a planté",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "30bd1b14-f0de-4e31-bd69-776e9d033918",
+      "name": "Gmail - Alerter : un workflow a planté",
+      "webhookId": "64ad8892-9a08-4338-9193-e333e105cabd",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "sendTo": "ton.adresse.perso@exemple.fr",
+        "subject": "=Panne : {{ $json.workflow.name }}",
+        "emailType": "text",
+        "message": "=Un workflow a planté.\n\nWorkflow : {{ $json.workflow.name }}\nNœud en panne : {{ $json.execution.lastNodeExecuted }}\nErreur : {{ $json.execution.error.message }}\nVoir l'exécution : {{ $json.execution.url }}\n\nCe mail ne contient aucune donnée patient.",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Erreur - Un workflow a planté": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Alerter : un workflow a planté",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Europe/Paris",
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
