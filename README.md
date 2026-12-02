@@ -11,24 +11,24 @@ Un workflow [n8n](https://n8n.io) qui lit chaque mail reçu par le secrétariat 
 
 Pour chaque mail qui arrive dans la boîte Gmail du secrétariat :
 
-1. **Un accusé de réception part tout de suite** : un texte fixe, le même pour tous, qui rappelle d'appeler le 15 en cas d'urgence. C'est le seul envoi automatique.
-2. **L'IA remplit une fiche** : sujet, urgence (oui, non ou doute), proche du patient, demande de résultats, informations manquantes.
-3. **L'urgence passe avant tout le reste** : un mail urgent ou douteux reçoit l'étiquette *Urgent* et une alerte part au radiologue, quel que soit son sujet.
-4. **Le mail est rangé** avec une étiquette Gmail : RDV, Résultats, Question médicale, Médecin, Administratif, Pub ou À traiter manuellement.
+1. **L'IA remplit une fiche** : sujet, urgence (oui, non ou doute), proche du patient, demande de résultats, informations manquantes.
+2. **L'urgence passe avant tout le reste** : un mail urgent ou douteux reçoit l'étiquette *Urgent* et une alerte part au radiologue, quel que soit son sujet.
+3. **Le mail est rangé** avec une étiquette Gmail : RDV, Résultats, Question médicale, Médecin, Administratif, Pub ou À traiter manuellement.
+4. **Un accusé de réception part pour chaque mail de patient** : un texte fixe, le même pour tous, qui rappelle d'appeler le 15 en cas d'urgence. C'est le seul envoi automatique.
 5. **Un brouillon est préparé** pour la secrétaire quand une réponse simple est possible (rendez-vous, informations manquantes, demande de compte rendu).
 6. **Un second workflow passe chaque matin à 8 h** : brouillon de relance si le patient n'a pas répondu depuis 3 jours, demande fermée après 7 jours.
 
 ```mermaid
 flowchart LR
-    A[Mail reçu dans Gmail] --> B[Accusé « appelez le 15 »]
-    A --> C[Gemini remplit la fiche]
+    A[Mail reçu dans Gmail] --> C[Gemini remplit la fiche]
     C --> D{Urgent ou douteux ?}
     D -- oui --> E[Étiquette Urgent + alerte au radiologue]
     D -- non --> F{Pub, médecin, question médicale ?}
     F -- oui --> G[Étiquette + transfert ou rien]
     F -- non --> H[Étiquette RDV, Résultats ou Administratif]
-    E --> I[Brouillon pour la secrétaire]
-    H --> I
+    E --> B[Accusé « appelez le 15 »]
+    H --> B
+    B --> I[Brouillon pour la secrétaire]
     I --> J[La secrétaire relit et envoie]
 ```
 

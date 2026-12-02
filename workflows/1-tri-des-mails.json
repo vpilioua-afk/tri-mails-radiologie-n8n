@@ -1284,7 +1284,7 @@
       ],
       "parameters": {
         "operation": "addLabels",
-        "messageId": "={{ $('Gmail - Nouveau mail reçu au secrétariat').item.json.id }}",
+        "messageId": "={{ $('Données - Garder les infos utiles du mail').item.json.mail_id }}",
         "labelIds": [
           "Label_4393898471757224065"
         ]
