@@ -171,7 +171,7 @@
         -380
       ],
       "parameters": {
-        "content": "## 6. Brouillon de réponse\nConsignes → l'IA rédige → accusé « appelez le 15 » → brouillon pour la secrétaire.",
+        "content": "## 6. Brouillon de réponse\nAccusé « appelez le 15 » → consignes → l'IA rédige → brouillon pour la secrétaire.",
         "height": 800,
         "width": 2720,
         "color": 7
@@ -1008,7 +1008,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        5640,
+        5900,
         0
       ],
       "parameters": {
@@ -1042,7 +1042,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        6160,
+        6420,
         0
       ],
       "parameters": {
@@ -1076,7 +1076,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        6420,
+        6680,
         -220
       ],
       "parameters": {
@@ -1100,7 +1100,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        5900,
+        6160,
         -220
       ],
       "parameters": {
@@ -1124,7 +1124,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        6680,
+        6940,
         0
       ],
       "parameters": {
@@ -1163,7 +1163,7 @@
       "waitBetweenTries": 5000,
       "onError": "continueErrorOutput",
       "position": [
-        6940,
+        7200,
         -220
       ],
       "parameters": {
@@ -1180,7 +1180,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        7200,
+        7460,
         -220
       ],
       "parameters": {
@@ -1208,7 +1208,7 @@
       "waitBetweenTries": 5000,
       "onError": "continueErrorOutput",
       "position": [
-        7460,
+        7720,
         0
       ],
       "parameters": {
@@ -1235,7 +1235,7 @@
       "waitBetweenTries": 5000,
       "onError": "continueErrorOutput",
       "position": [
-        7840,
+        5640,
         0
       ],
       "parameters": {
@@ -1332,7 +1332,7 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
       "position": [
-        7460,
+        7720,
         240
       ],
       "parameters": {
@@ -1859,7 +1859,7 @@
       "main": [
         [
           {
-            "node": "Si - Proche du patient ?",
+            "node": "Gmail - Envoyer accusé de réception (appelez le 15)",
             "type": "main",
             "index": 0
           }
@@ -1877,7 +1877,7 @@
       "main": [
         [
           {
-            "node": "Si - Proche du patient ?",
+            "node": "Gmail - Envoyer accusé de réception (appelez le 15)",
             "type": "main",
             "index": 0
           }
@@ -1895,7 +1895,7 @@
       "main": [
         [
           {
-            "node": "Si - Proche du patient ?",
+            "node": "Gmail - Envoyer accusé de réception (appelez le 15)",
             "type": "main",
             "index": 0
           }
@@ -1913,7 +1913,7 @@
       "main": [
         [
           {
-            "node": "Si - Proche du patient ?",
+            "node": "Gmail - Envoyer accusé de réception (appelez le 15)",
             "type": "main",
             "index": 0
           }
@@ -2025,7 +2025,7 @@
       "main": [
         [
           {
-            "node": "Gmail - Envoyer accusé de réception (appelez le 15)",
+            "node": "Gmail - Créer brouillon pour la secrétaire",
             "type": "main",
             "index": 0
           }
@@ -2043,7 +2043,7 @@
       "main": [
         [
           {
-            "node": "Gmail - Créer brouillon pour la secrétaire",
+            "node": "Si - Proche du patient ?",
             "type": "main",
             "index": 0
           }
