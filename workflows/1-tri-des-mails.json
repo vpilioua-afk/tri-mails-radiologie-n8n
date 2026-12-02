@@ -27,7 +27,7 @@
         -1060
       ],
       "parameters": {
-        "content": "## À faire avant la mise en service\n- Remplacer les adresses de test (…@example.com).\n- Publier « [TEST] Alerte erreurs » et le choisir dans Settings.\n- Passer Gemini en offre payante.",
+        "content": "## À faire avant la mise en service\n- Remplacer les adresses de test (…@example.com).\n- Passer Gemini en offre payante.",
         "height": 560,
         "width": 440,
         "color": 1

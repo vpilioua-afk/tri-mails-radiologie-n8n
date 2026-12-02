@@ -11,7 +11,7 @@
         -460
       ],
       "parameters": {
-        "content": "## Alerte erreurs\n**Rôle** : prévenir par mail quand un workflow plante en production.\n\n**Contenu** : nom du workflow, nœud en panne, lien vers l'exécution. Aucune donnée patient.\n\n**À faire** : mettre ta vraie adresse, puis publier.",
+        "content": "## Alerte erreurs\n**Rôle** : prévenir par mail quand un workflow plante en production.\n\n**Contenu** : nom du workflow, nœud en panne, lien vers l'exécution. Aucune donnée patient.\n\n**Destinataire** : l'adresse pro de Newgate AI, jamais la boîte surveillée (sinon boucle).",
         "height": 400,
         "width": 620,
         "color": 5
@@ -42,7 +42,7 @@
         0
       ],
       "parameters": {
-        "sendTo": "ton.adresse.perso@exemple.fr",
+        "sendTo": "votre.adresse@example.com",
         "subject": "=Panne : {{ $json.workflow.name }}",
         "emailType": "text",
         "message": "=Un workflow a planté.\n\nWorkflow : {{ $json.workflow.name }}\nNœud en panne : {{ $json.execution.lastNodeExecuted }}\nErreur : {{ $json.execution.error.message }}\nVoir l'exécution : {{ $json.execution.url }}\n\nCe mail ne contient aucune donnée patient.",
