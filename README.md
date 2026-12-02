@@ -93,3 +93,7 @@ Le projet a suivi, dans l'ordre : la cartographie du travail actuel du secrétar
 ## Licence
 
 [MIT](LICENSE) © 2026 Newgate AI. Les noms et logos des produits cités appartiennent à leurs propriétaires.
+
+## Contact
+
+Newgate AI, automatisation IA pour les cabinets médicaux : Pronewgate.AI@gmail.com
