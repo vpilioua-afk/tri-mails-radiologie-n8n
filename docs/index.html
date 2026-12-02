@@ -274,26 +274,6 @@
         <h2 id="etapes-h">Un mail traité en trois étapes</h2>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
-            <h3>Un accusé part pour chaque mail</h3>
-            <p>Un message fixe part dès l'arrivée du mail : « En cas d'urgence, appelez le 15. » C'est le seul envoi automatique.</p>
-            <figure class="mo-pc__visual mo-pc__visual--lit" style="--w: 440px">
-              <div class="ui ui-doc" data-ui="doc" role="img" aria-label="L'accusé de réception envoyé au patient">
-                <article class="ui-doc__page">
-                  <div class="ui-doc__label">Envoyé à 9 h 02</div>
-                  <div class="ui-doc__title">Message bien reçu</div>
-                  <div class="ui-doc__text">Le secrétariat vous répondra dans les meilleurs délais.</div>
-                  <div class="ui-doc__text"><mark class="ui-doc__mark is-on">En cas d'urgence, appelez le 15.</mark></div>
-                  <div class="ui-doc__text">Le secrétariat du cabinet de radiologie</div>
-                </article>
-                <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
-                  <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Texte fixe</span></div>
-                  <div class="ui-doc__msg" data-doc-msg>Le même pour chaque patient, sans IA.</div>
-                  <div class="ui-doc__where" data-doc-where>Gmail, réponse dans la conversation</div>
-                </aside>
-              </div>
-            </figure>
-          </li>
-          <li class="mo-pc__step">
             <h3>L'IA remplit la fiche du mail</h3>
             <p>Gemini note le sujet, l'urgence, un proche éventuel et ce qui manque. Au moindre doute, le mail passe en urgent.</p>
             <figure class="mo-pc__visual mo-pc__visual--lit" style="--w: 360px">
@@ -311,6 +291,26 @@
                   <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Demande de résultats : non</span></li>
                   <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Infos manquantes : aucune</span></li>
                 </ul>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Un accusé part pour chaque mail de patient</h3>
+            <p>Juste après l'analyse, le patient reçoit un message fixe : « En cas d'urgence, appelez le 15. » C'est le seul envoi automatique.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" style="--w: 440px">
+              <div class="ui ui-doc" data-ui="doc" role="img" aria-label="L'accusé de réception envoyé au patient">
+                <article class="ui-doc__page">
+                  <div class="ui-doc__label">Envoyé à 9 h 02</div>
+                  <div class="ui-doc__title">Message bien reçu</div>
+                  <div class="ui-doc__text">Le secrétariat vous répondra dans les meilleurs délais.</div>
+                  <div class="ui-doc__text"><mark class="ui-doc__mark is-on">En cas d'urgence, appelez le 15.</mark></div>
+                  <div class="ui-doc__text">Le secrétariat du cabinet de radiologie</div>
+                </article>
+                <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+                  <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Texte fixe</span></div>
+                  <div class="ui-doc__msg" data-doc-msg>Le même pour chaque patient, sans IA.</div>
+                  <div class="ui-doc__where" data-doc-where>Gmail, réponse dans la conversation</div>
+                </aside>
               </div>
             </figure>
           </li>
